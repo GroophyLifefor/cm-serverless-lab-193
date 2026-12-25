@@ -1,0 +1,17 @@
+name: co-maintainer fork prepare
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  prepare:
+    if: github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: GroophyLifefor/co-maintainer@95b0067f5c9199676dd0b94bc7880191ff5b0ba0
+        with:
+          mode: serverless
+          command: prepare-fork
