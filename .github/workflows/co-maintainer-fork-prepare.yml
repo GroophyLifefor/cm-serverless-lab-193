@@ -11,7 +11,7 @@ jobs:
     if: github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-latest
     steps:
-      - uses: GroophyLifefor/co-maintainer@066a83533c710d4be7b5f8d49a5d29ab5d7931c6
+      - uses: GroophyLifefor/co-maintainer@9a4778828adede95a475e47fd072bb0cfd6fcf2e
         with:
           mode: serverless
           command: prepare-fork

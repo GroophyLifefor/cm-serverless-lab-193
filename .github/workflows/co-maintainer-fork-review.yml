@@ -23,7 +23,7 @@ jobs:
       github.event.workflow_run.head_repository.full_name != github.repository
     runs-on: ubuntu-latest
     env:
-      CM_ACTION_PACKAGE: https://raw.githubusercontent.com/GroophyLifefor/cm-serverless-lab-193/main/co-maintainer.tgz
+      CM_ACTION_PACKAGE: https://raw.githubusercontent.com/GroophyLifefor/cm-serverless-lab-193/main/co-maintainer-9a477882.tgz
     steps:
       # Lab only: a fake model, fetched from this repository's main branch.
       - uses: actions/setup-node@v4
@@ -32,7 +32,7 @@ jobs:
       - run: |
           curl -fsSo "$RUNNER_TEMP/fake_model_server.ts" https://raw.githubusercontent.com/GroophyLifefor/cm-serverless-lab-193/main/fake_model_server.ts
           nohup node "$RUNNER_TEMP/fake_model_server.ts" --findings=blocking --port=8791 >/dev/null 2>&1 &
-      - uses: GroophyLifefor/co-maintainer@066a83533c710d4be7b5f8d49a5d29ab5d7931c6
+      - uses: GroophyLifefor/co-maintainer@9a4778828adede95a475e47fd072bb0cfd6fcf2e
         with:
           mode: serverless
           model-key: ${{ secrets.MODEL_KEY }}
